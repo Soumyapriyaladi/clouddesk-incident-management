@@ -1,0 +1,48 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+
+import Login from './pages/Login';
+import Register from './pages/Register';
+import ProtectedRoute from './routes/ProtectedRoute';
+import { useAuth } from './context/AuthContext';
+
+function Dashboard() {
+  const { user, logout } = useAuth();
+
+  return (
+    <div style={{ padding: '40px' }}>
+      <h1>CloudDesk Dashboard</h1>
+      <h2>Welcome, {user?.name}</h2>
+
+      <p>Email: {user?.email}</p>
+      <p>Role: {user?.role}</p>
+
+      <button onClick={logout}>
+        Logout
+      </button>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={<Navigate to="/dashboard" replace />}
+      />
+
+      <Route path="/login" element={<Login />} />
+
+      <Route path="/register" element={<Register />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Route>
+
+      <Route
+        path="*"
+        element={<Navigate to="/dashboard" replace />}
+      />
+    </Routes>
+  );
+}
